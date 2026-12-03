@@ -24,6 +24,20 @@
   --shadow-tlacitko-stisk: 1px 1px 0 var(--color-kopyto-900);
 }
 
+/* Kurzor kopyto 🐴: hnědé všude, oranžové nad tím, na co jde kliknout, a při tahu kartou.
+   Aktivní bod (9 6) je na špičce kopyta. Za čárkou je záložní systémový kurzor. */
+@utility cursor-kopyto {
+  cursor:
+    url('./assets/kopyto.svg') 9 6,
+    auto;
+}
+
+@utility cursor-kopyto-klik {
+  cursor:
+    url('./assets/kopyto-klik.svg') 9 6,
+    pointer;
+}
+
 @layer base {
   html,
   body,
@@ -31,7 +45,17 @@
     min-height: 100dvh;
   }
 
+  html {
+    @apply cursor-kopyto;
+  }
+
   body {
     @apply bg-seno-100 text-kopyto-900 font-sans antialiased;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role='button'] {
+    @apply cursor-kopyto-klik;
   }
 }

@@ -36,7 +36,7 @@ export function SwipeCard({ horse, onDecide }: Props) {
 
   return (
     <motion.div
-      className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
+      className="cursor-kopyto-klik absolute inset-0 touch-pan-y"
       style={{ x, rotate }}
       variants={variants}
       initial="enter"
