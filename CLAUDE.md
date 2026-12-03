@@ -35,6 +35,16 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
 - Tlačítko „Napsat zprávu“ v okně shody zatím jen zavře okno (kůň už je ve shodách).
 - Z bonusů má přednost **falešný chat** (kůň odpovídá náhodnými „Íhaha!“ hláškami).
 
+## Kde co je
+
+- `src/data/kone.ts`: typ `Horse`, načtení `podklady/kone.json` a URL obrázků (přes
+  `import.meta.glob`). **Jediný zdroj dat jsou `podklady/`**, nekopíruj je jinam.
+- `src/lib/format.ts`: české formátování čísel, vzdálenosti a věku (1 rok, 3 roky, 6 let).
+- `src/components/`: `Header`, `HorseCard` a `DecisionButtons` (✕ / ♥).
+- Design tokeny v `src/index.css` (`@theme`): barvy, `rounded-karta`, `shadow-karta`,
+  `shadow-tlacitko`. Tlustý hnědý obrys a „nakreslený“ stín je podpis vzhledu.
+- Nový kůň: skill `novy-kun` (`.claude/skills/novy-kun/SKILL.md`).
+
 ## Konvence
 
 - Texty v UI česky. Kód (názvy proměnných, typů) může být anglicky nebo česky, ale konzistentně

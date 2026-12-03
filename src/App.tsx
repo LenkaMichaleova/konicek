@@ -1,13 +1,25 @@
+import { useState } from 'react'
+import { DecisionButtons } from './components/DecisionButtons'
+import { Header } from './components/Header'
+import { HorseCard } from './components/HorseCard'
+import { horses } from './data/kone'
+
 export default function App() {
+  // Zatím jen listujeme koně dokola. Swipe, shody a paměť přijdou ve 3. kroku.
+  const [index, setIndex] = useState(0)
+  const horse = horses[index]
+  const dalsi = () => setIndex((i) => (i + 1) % horses.length)
+
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-5xl font-bold">
-        <span aria-hidden="true">🐴</span> Koníček
-      </h1>
-      <p className="text-kopyto-700 text-lg">Najdi svého koníčka. Brzy tu bude stádo!</p>
-      <span className="bg-mrkev-500 rounded-full px-4 py-2 font-semibold text-white">
-        Íhaha, projekt běží
-      </span>
-    </main>
+    <div className="mx-auto flex h-dvh max-h-[900px] w-full max-w-md flex-col gap-4 px-4 pt-4 pb-6">
+      <Header matchCount={0} />
+
+      <main className="flex min-h-0 flex-1 flex-col gap-6">
+        <div className="min-h-0 flex-1">
+          <HorseCard key={horse.id} horse={horse} />
+        </div>
+        <DecisionButtons horseName={horse.name} onNope={dalsi} onLike={dalsi} />
+      </main>
+    </div>
   )
 }

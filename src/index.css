@@ -16,6 +16,12 @@
   --color-kopyto-700: #7a4a2a;
   --color-kopyto-800: #5c3820;
   --color-kopyto-900: #3d2414;
+
+  /* Karta a ovládání: tlustý hnědý obrys a „nakreslený“ stín jako na skice */
+  --radius-karta: 1.75rem;
+  --shadow-karta: 5px 6px 0 var(--color-kopyto-900);
+  --shadow-tlacitko: 3px 4px 0 var(--color-kopyto-900);
+  --shadow-tlacitko-stisk: 1px 1px 0 var(--color-kopyto-900);
 }
 
 @layer base {
