@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/* Paleta „seno a mrkev“: krémová, oranžová, hnědá. Žádný fialový gradient! */
+@theme {
+  --font-sans: 'Fredoka', ui-rounded, system-ui, sans-serif;
+
+  --color-seno-50: #fffaf0;
+  --color-seno-100: #fdf1d6;
+  --color-seno-200: #f8e2b0;
+  --color-seno-300: #f5d48f;
+
+  --color-mrkev-400: #f7924a;
+  --color-mrkev-500: #ef7422;
+  --color-mrkev-600: #d55f12;
+
+  --color-kopyto-700: #7a4a2a;
+  --color-kopyto-800: #5c3820;
+  --color-kopyto-900: #3d2414;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    @apply bg-seno-100 text-kopyto-900 font-sans antialiased;
+  }
+}
