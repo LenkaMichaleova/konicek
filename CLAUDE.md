@@ -11,6 +11,17 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
 - `npm run lint`: oxlint
 - `npm run format`: Prettier na celý projekt
 
+## Nasazení
+
+- Repozitář: `origin` = https://github.com/LenkaMichaleova/konicek (sem se pushuje),
+  `upstream` = původní workshop `sergejkurbanov/ai-jam-2` (jen pro checkpointy, nepushovat).
+- Každý push do `main` spustí `.github/workflows/deploy.yml`: lint, testy, build a nasazení na
+  https://lenkamichaleova.github.io/konicek/ (GitHub Pages, zdroj „GitHub Actions“).
+- `base: './'` ve `vite.config.ts`: relativní cesty, proto nepoužívej navigaci přes cesty
+  (`/shody`), jen kotvy (`#shody`).
+- Build pod cestou `/konicek/` jde vyzkoušet lokálně: konfigurace `konicek-build` v
+  `.claude/launch.json` (`npm run preview -- --base /konicek/`).
+
 ## Stack (od tech leada, neměnit)
 
 - React 19 + TypeScript + Vite, balíčky jen přes **npm**

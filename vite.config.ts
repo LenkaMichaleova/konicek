@@ -5,6 +5,9 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relativní cesty: build funguje na https://<jméno>.github.io/konicek/ i po přejmenování
+  // repozitáře. Jde to, protože navigace jede jen přes kotvu (#shody), ne přes cesty.
+  base: './',
   plugins: [react(), tailwindcss()],
   test: {
     include: ['src/**/*.test.ts'],

@@ -2,6 +2,7 @@
 
 Tinder pro koně, který dnes večer postavíme s [Claude Code](https://code.claude.com). Ty vedeš, AI kóduje.
 
+- 🐴 **Živá verze: https://lenkamichaleova.github.io/konicek/**
 - 📋 Zadání: [`podklady/brief.md`](podklady/brief.md)
 - ✏️ Skica: [`podklady/skica.png`](podklady/skica.png)
 - 🖥️ Prezentace a průvodce po krocích: **https://sergejkurbanov.github.io/ai-jam-2/**
