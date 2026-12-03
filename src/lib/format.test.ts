@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { formatAge, formatDistance, formatNumber } from './format'
+import { formatAge, formatDistance, formatNumber, plural } from './format'
 
 // Intl v češtině odděluje tisíce nezlomitelnou mezerou; pro čitelnost testů ji nahradíme obyčejnou.
-const s = (text: string) => text.replace(/ /g, ' ')
+const s = (text: string) => text.replace(/\u00a0/g, ' ')
 
 describe('formatNumber', () => {
   it('odděluje tisíce a používá desetinnou čárku', () => {
@@ -32,5 +32,18 @@ describe('formatAge', () => {
     [3200, '3 200 let'],
   ])('%i → %s', (roky, ocekavano) => {
     expect(s(formatAge(roky))).toBe(ocekavano)
+  })
+})
+
+describe('plural', () => {
+  it.each([
+    [0, '0 shod'],
+    [1, '1 shodu'],
+    [2, '2 shody'],
+    [4, '4 shody'],
+    [5, '5 shod'],
+    [12, '12 shod'],
+  ])('%i → %s', (pocet, ocekavano) => {
+    expect(plural(pocet, 'shodu', 'shody', 'shod')).toBe(ocekavano)
   })
 })

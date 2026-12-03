@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { useEffect, useRef } from 'react'
-import { primaryButton } from './styles'
+import { linkButton, primaryButton } from './styles'
 import { photoUrl, type Horse } from '../data/kone'
 
 interface Props {
@@ -63,11 +63,7 @@ export function MatchDialog({ horse, onClose }: Props) {
           <button type="button" onClick={zavrit} className={`${primaryButton} w-full`}>
             Napsat zprávu
           </button>
-          <button
-            type="button"
-            onClick={zavrit}
-            className="hover:text-mrkev-600 focus-visible:outline-mrkev-500 rounded px-2 py-1 font-semibold underline underline-offset-4 focus-visible:outline-4"
-          >
+          <button type="button" onClick={zavrit} className={linkButton}>
             Hledat dál
           </button>
         </div>

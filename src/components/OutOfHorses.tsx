@@ -1,11 +1,12 @@
-import { primaryButton } from './styles'
+import { linkButton, primaryButton } from './styles'
 
 interface Props {
   matchCount: number
   onRestart: () => void
+  onShowMatches: () => void
 }
 
-export function OutOfHorses({ matchCount, onRestart }: Props) {
+export function OutOfHorses({ matchCount, onRestart, onShowMatches }: Props) {
   return (
     <section
       aria-labelledby="dosli-nadpis"
@@ -29,6 +30,11 @@ export function OutOfHorses({ matchCount, onRestart }: Props) {
       <button type="button" autoFocus onClick={onRestart} className={`${primaryButton} mt-2`}>
         Osedlat a jet znovu
       </button>
+      {matchCount > 0 && (
+        <button type="button" onClick={onShowMatches} className={linkButton}>
+          Prohlédnout shody
+        </button>
+      )}
     </section>
   )
 }

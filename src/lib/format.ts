@@ -6,6 +6,12 @@ export function formatNumber(value: number): string {
   return cislo.format(value)
 }
 
+/** Číslo se správným tvarem slova: `plural(3, 'rok', 'roky', 'let')` → „3 roky“. */
+export function plural(count: number, one: string, few: string, many: string): string {
+  const tvar = { one, few }[mnozne.select(count) as string] ?? many
+  return `${formatNumber(count)} ${tvar}`
+}
+
 /** Vzdálenost od uživatelky: pod 1 km v metrech, jinak v km. */
 export function formatDistance(km: number): string {
   if (km < 1) {
@@ -16,6 +22,5 @@ export function formatDistance(km: number): string {
 
 /** Věk se správným tvarem slova: 1 rok, 3 roky, 6 let. Hodí se pro čtečky obrazovky. */
 export function formatAge(years: number): string {
-  const tvar = { one: 'rok', few: 'roky' }[mnozne.select(years) as string] ?? 'let'
-  return `${formatNumber(years)} ${tvar}`
+  return plural(years, 'rok', 'roky', 'let')
 }

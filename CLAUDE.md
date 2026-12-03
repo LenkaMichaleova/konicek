@@ -47,7 +47,10 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
   v `localStorage` pod klíčem `konicek:stado:v1`. Ukládají se jen `id` koní.
 - `src/lib/swipe.ts`: kdy se tah kartou počítá jako ano/ne (vzdálenost a rychlost švihnutí).
 - `src/components/`: `Header`, `HorseCard`, `SwipeCard` (tahání přes `motion`),
-  `DecisionButtons` (✕ / ♥), `MatchDialog` (nativní `<dialog>`), `OutOfHorses`.
+  `DecisionButtons` (✕ / ♥), `MatchDialog` (nativní `<dialog>`), `OutOfHorses`,
+  `MatchesScreen` (seznam shod s prázdným stavem).
+- `src/lib/route.ts`: dvě obrazovky přes kotvu v adrese (`#shody`), bez router knihovny.
+  Funguje tlačítko Zpět v prohlížeči. Po přepnutí se přesouvá fokus (nadpis / tlačítko Shody).
   Sdílené třídy tlačítek jsou v `styles.ts`.
 - Šipky ← → obsluhuje `App.tsx`. Animace respektují „omezit animace“ přes
   `<MotionConfig reducedMotion="user">`.
