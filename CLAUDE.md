@@ -33,6 +33,7 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
 - Postupujeme **po krocích workshopu** (viz tabulka v `README.md`) a po každém kroku se zastavíme
   a výsledek ukážeme.
 - Tlačítko „Napsat zprávu“ v okně shody zatím jen zavře okno (kůň už je ve shodách).
+- „Začít znovu“ (po projetí všech koní) vynuluje jen viděné koně, **shody zůstávají**.
 - Z bonusů má přednost **falešný chat** (kůň odpovídá náhodnými „Íhaha!“ hláškami).
 
 ## Kde co je
@@ -40,7 +41,14 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
 - `src/data/kone.ts`: typ `Horse`, načtení `podklady/kone.json` a URL obrázků (přes
   `import.meta.glob`). **Jediný zdroj dat jsou `podklady/`**, nekopíruj je jinam.
 - `src/lib/format.ts`: české formátování čísel, vzdálenosti a věku (1 rok, 3 roky, 6 let).
-- `src/components/`: `Header`, `HorseCard` a `DecisionButtons` (✕ / ♥).
+- `src/lib/stado.ts`: čistá logika seznamky (rozhodnutí, shody, restart) a paměť
+  v `localStorage` pod klíčem `konicek:stado:v1`. Ukládají se jen `id` koní.
+- `src/lib/swipe.ts`: kdy se tah kartou počítá jako ano/ne (vzdálenost a rychlost švihnutí).
+- `src/components/`: `Header`, `HorseCard`, `SwipeCard` (tahání přes `motion`),
+  `DecisionButtons` (✕ / ♥), `MatchDialog` (nativní `<dialog>`), `OutOfHorses`.
+  Sdílené třídy tlačítek jsou v `styles.ts`.
+- Šipky ← → obsluhuje `App.tsx`. Animace respektují „omezit animace“ přes
+  `<MotionConfig reducedMotion="user">`.
 - Design tokeny v `src/index.css` (`@theme`): barvy, `rounded-karta`, `shadow-karta`,
   `shadow-tlacitko`. Tlustý hnědý obrys a „nakreslený“ stín je podpis vzhledu.
 - Nový kůň: skill `novy-kun` (`.claude/skills/novy-kun/SKILL.md`).
