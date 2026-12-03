@@ -23,7 +23,9 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
 
 - Paleta „seno a mrkev“: krémová (`seno-*`), oranžová (`mrkev-*`), hnědá (`kopyto-*`).
   Barvy používej přes tyto tokeny, ne natvrdo zapsané hex hodnoty.
-- Font: **Fredoka** (kulatý, hravý), načítá se z Google Fonts v `index.html`.
+- Font: **Baloo 2** (kulatý, hravý), načítá se z Google Fonts v `index.html`.
+  Nový font vždy ověř na všech českých znacích (áčďéěíňóřšťúůýž i velkých). Fredoka a Sniglet
+  vypadají podobně, ale č, ď, ě, ň, ř, ť, ů nemají.
 - **Žádný fialový gradient**, žádný „AI vzhled“. Hravé, vtipné, česky, klidně koňské slovní hříčky.
 - Mobile-first, na mobilu přes celou šířku. Na počítači musí vypadat dobře taky.
 - Přístupnost: ovládání klávesnicí, popisky pro čtečky, respektovat `prefers-reduced-motion`.
