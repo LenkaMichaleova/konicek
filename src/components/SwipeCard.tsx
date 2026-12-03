@@ -36,7 +36,7 @@ export function SwipeCard({ horse, onDecide }: Props) {
 
   return (
     <motion.div
-      className="cursor-kopyto-klik absolute inset-0 touch-pan-y"
+      className="cursor-kopyto-klik relative col-start-1 row-start-1 touch-pan-y select-none [-webkit-touch-callout:none]"
       style={{ x, rotate }}
       variants={variants}
       initial="enter"
@@ -53,7 +53,7 @@ export function SwipeCard({ horse, onDecide }: Props) {
       <motion.span
         aria-hidden="true"
         style={{ opacity: anoOpacity }}
-        className="border-mrkev-500 text-mrkev-500 pointer-events-none absolute top-8 left-6 -rotate-12 rounded-xl border-4 bg-white/85 px-3 py-1 text-3xl font-bold"
+        className="border-mrkev-700 text-mrkev-700 pointer-events-none absolute top-8 left-6 -rotate-12 rounded-xl border-4 bg-white/85 px-3 py-1 text-3xl font-bold"
       >
         ANO ♥
       </motion.span>

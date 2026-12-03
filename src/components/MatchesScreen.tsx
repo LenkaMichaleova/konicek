@@ -23,12 +23,12 @@ export function MatchesScreen({ matches, onBack, focusHeading }: Props) {
   const volnaMista = matches.length > 0 ? (SLOUPCE - (matches.length % SLOUPCE)) % SLOUPCE : 0
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
+    <div className="flex flex-1 flex-col gap-4">
       <div>
         <button
           type="button"
           onClick={onBack}
-          className="hover:text-mrkev-600 focus-visible:outline-mrkev-500 -ml-2 rounded-full px-2 py-1 text-lg font-semibold focus-visible:outline-4"
+          className="hover:text-mrkev-700 -ml-2 rounded-full px-2 py-1 text-lg font-semibold"
         >
           <span aria-hidden="true">←</span> Zpět ke koním
         </button>
@@ -42,7 +42,7 @@ export function MatchesScreen({ matches, onBack, focusHeading }: Props) {
         Tvoje shody
       </h1>
 
-      <main className="-mx-4 min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+      <main className="flex-1 pb-4">
         {matches.length === 0 ? (
           <section className="rounded-karta border-kopyto-900/50 bg-seno-50 flex flex-col items-center gap-4 border-[3px] border-dashed p-8 text-center">
             <p className="text-xl">

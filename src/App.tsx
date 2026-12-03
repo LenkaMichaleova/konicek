@@ -69,7 +69,9 @@ export default function App() {
   // Šipky na klávesnici: ← ne, → ano. Jen na seznamce a ne, když je otevřené okno shody.
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (view !== 'swipe' || match || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      // e.repeat: podržená šipka by jinak proletěla celou stáj za vteřinu.
+      if (view !== 'swipe' || match || e.repeat) return
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
         handleDecide(e.key === 'ArrowRight')
@@ -82,7 +84,9 @@ export default function App() {
   return (
     // reducedMotion="user": když má uživatelka zapnuté „omezit animace“, karty jen přeskočí.
     <MotionConfig reducedMotion="user">
-      <div className="mx-auto flex h-dvh max-h-[900px] w-full max-w-md flex-col gap-4 overflow-x-clip px-4 pt-4 pb-6">
+      {/* Jen minimální výška: obsah zaplní obrazovku, a když se nevejde (mobil na šířku,
+          zvětšené písmo), stránka se radši posune, než aby karta ořízla text. */}
+      <div className="nizky:gap-3 nizky:pb-4 mx-auto flex min-h-[min(100dvh,900px)] w-full max-w-md flex-col gap-4 overflow-x-clip px-4 pt-4 pb-6">
         {view === 'shody' ? (
           <MatchesScreen
             matches={matches}
@@ -97,8 +101,9 @@ export default function App() {
               matchesButtonRef={shodyTlacitko}
             />
 
-            <main className="flex min-h-0 flex-1 flex-col gap-6">
-              <div className="relative min-h-0 flex-1">
+            <main className="nizky:gap-4 flex flex-1 flex-col gap-6">
+              {/* Mřížka s jednou buňkou: karty leží přes sebe, ale výška se řídí obsahem karty. */}
+              <div className="grid flex-1 grid-cols-[minmax(0,1fr)]">
                 {current ? (
                   <>
                     {/* Kůň na řadě po tomhle čouhá zpoza karty, ať je vidět, že jich je víc. */}
@@ -106,7 +111,7 @@ export default function App() {
                       <div
                         aria-hidden="true"
                         inert
-                        className="absolute inset-0 translate-y-2 scale-95"
+                        className="col-start-1 row-start-1 translate-y-2 scale-95"
                       >
                         <HorseCard horse={next} />
                       </div>

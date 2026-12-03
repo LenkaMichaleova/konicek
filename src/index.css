@@ -13,6 +13,8 @@
   --color-mrkev-400: #f7924a;
   --color-mrkev-500: #ef7422;
   --color-mrkev-600: #d55f12;
+  /* Tmavá mrkev na text, rámeček fokusu a razítko: kontrast 4,9 : 1 na krémové (WCAG AA) */
+  --color-mrkev-700: #b04a0a;
 
   --color-kopyto-700: #7a4a2a;
   --color-kopyto-800: #5c3820;
@@ -24,6 +26,9 @@
   --shadow-tlacitko: 3px 4px 0 var(--color-kopyto-900);
   --shadow-tlacitko-stisk: 1px 1px 0 var(--color-kopyto-900);
 }
+
+/* Nízká obrazovka (malý mobil, mobil na šířku): menší písmo a mezery, ať se karta vejde. */
+@custom-variant nizky (@media (max-height: 700px));
 
 /* Kurzor kopyto 🐴: hnědé všude, oranžové nad tím, na co jde kliknout, a při tahu kartou.
    Aktivní bod (9 6) je na špičce kopyta. Za čárkou je záložní systémový kurzor. */
@@ -58,5 +63,13 @@
   a[href],
   [role='button'] {
     @apply cursor-kopyto-klik;
+    /* Vlastní stav stisknutí máme, šedý záblesk po ťuknutí na mobilu nepotřebujeme. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Jeden výrazný rámeček fokusu pro všechno, na co se dá dostat klávesnicí. */
+  :focus-visible {
+    outline: 4px solid var(--color-mrkev-700);
+    outline-offset: 4px;
   }
 }

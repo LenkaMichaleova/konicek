@@ -13,7 +13,7 @@ export function HorseCard({ horse }: Props) {
       aria-labelledby={`kun-${horse.id}`}
       className="rounded-karta border-kopyto-900 bg-seno-50 shadow-karta flex h-full flex-col overflow-hidden border-[3px]"
     >
-      <div className="bg-seno-200 relative min-h-40 flex-1">
+      <div className="bg-seno-200 relative min-h-28 flex-1">
         {src && (
           <img
             src={src}
@@ -25,8 +25,8 @@ export function HorseCard({ horse }: Props) {
         )}
       </div>
 
-      <div className="border-kopyto-900/40 flex flex-col gap-2 border-t-[3px] border-dashed px-5 pt-3 pb-5">
-        <h2 id={`kun-${horse.id}`} className="text-4xl leading-tight font-bold">
+      <div className="border-kopyto-900/40 nizky:gap-1 nizky:pb-4 flex flex-col gap-2 border-t-[3px] border-dashed px-5 pt-3 pb-5 [overflow-wrap:break-word] hyphens-auto">
+        <h2 id={`kun-${horse.id}`} className="nizky:text-3xl text-4xl leading-tight font-bold">
           {horse.name},{' '}
           <span aria-hidden="true" className="font-semibold">
             {formatNumber(horse.age)}
@@ -34,7 +34,7 @@ export function HorseCard({ horse }: Props) {
           <span className="sr-only">{formatAge(horse.age)}</span>
         </h2>
 
-        <p className="text-kopyto-700 text-lg font-medium">
+        <p className="text-kopyto-700 nizky:text-base text-lg font-medium">
           {horse.breed} · {formatDistance(horse.distanceKm)}
         </p>
 

@@ -28,7 +28,16 @@ skica obrazovek: `podklady/skica.png`, data: `podklady/kone.json`, obrázky: `po
   vypadají podobně, ale č, ď, ě, ň, ř, ť, ů nemají.
 - **Žádný fialový gradient**, žádný „AI vzhled“. Hravé, vtipné, česky, klidně koňské slovní hříčky.
 - Mobile-first, na mobilu přes celou šířku. Na počítači musí vypadat dobře taky.
+  Ověřuj na 320×568 (iPhone SE), mobilu na šířku a s písmem zvětšeným na 200 %.
+  - Stránka má jen **minimální** výšku obrazovky. Když se obsah nevejde, stránka se posune;
+    karta nesmí nikdy oříznout text. Karty proto leží přes sebe v jedné buňce mřížky
+    (`col-start-1 row-start-1`), ne přes `absolute`.
+  - Varianta `nizky:` (výška do 700 px) zmenšuje písmo a mezery na malých mobilech.
 - Přístupnost: ovládání klávesnicí, popisky pro čtečky, respektovat `prefers-reduced-motion`.
+  - **Kontrast WCAG AA**: na oranžové (`mrkev-400/500`) piš **hnědě** (`kopyto-900`), nikdy bíle
+    (bílá na oranžové má jen 2,9 : 1). Oranžový text, odkazy při najetí a razítka dělej
+    v `mrkev-700`. Dvojice barev hlídá `src/lib/contrast.test.ts`; novou kombinaci tam přidej.
+  - Rámeček fokusu je globální (`:focus-visible` v `index.css`), v komponentách ho neopakuj.
 
 ## Rozhodnutí z domluvy
 

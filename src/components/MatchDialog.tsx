@@ -44,7 +44,7 @@ export function MatchDialog({ horse, onClose }: Props) {
         </h2>
 
         <div className="flex items-center" aria-hidden="true">
-          <div className={`${kolecko} bg-mrkev-400 text-3xl font-bold text-white`}>TY</div>
+          <div className={`${kolecko} bg-mrkev-400 text-kopyto-900 text-3xl font-bold`}>TY</div>
           <div className={`${kolecko} bg-seno-200 -ml-4 rotate-3`}>
             <img
               src={photoUrl(horse.photo)}
